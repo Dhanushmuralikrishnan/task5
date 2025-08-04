@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App with Homepage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e0f2f1;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .option {
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    button {
+      background-color: #00796B;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #score {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #004D40;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Homepage -->
+  <div class="container" id="homePage">
+    <h2>Welcome to the Quiz!</h2>
+    <p>Test your knowledge with a few simple questions.</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Quiz Page -->
+  <div class="container" id="quizPage" style="display: none;">
+    <h2 id="question">Question here</h2>
+    <div class="option">
+      <input type="radio" name="option" id="opt1" />
+      <label for="opt1" id="opt1_label">Option 1</label>
+    </div>
+    <div class="option">
+      <input type="radio" name="option" id="opt2" />
+      <label for="opt2" id="opt2_label">Option 2</label>
+    </div>
+    <div class="option">
+      <input type="radio" name="option" id="opt3" />
+      <label for="opt3" id="opt3_label">Option 3</label>
+    </div>
+    <div class="option">
+      <input type="radio" name="option" id="opt4" />
+      <label for="opt4" id="opt4_label">Option 4</label>
+    </div>
+    <button onclick="nextQuestion()">Next</button>
+    <p id="score"></p>
+  </div>
+
+  <!-- Result Page -->
+  <div class="container" id="resultPage" style="display: none;">
+    <h2>Quiz Completed!</h2>
+    <p id="finalScore"></p>
+    <button onclick="restartQuiz()">Retry Quiz</button>
+    <button onclick="goHome()">Go to Homepage</button>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "JQuery", "CSS", "XML"],
+        answer: "CSS"
+      },
+      {
+        question: "Which is not a JavaScript Framework?",
+        options: ["Python Script", "React", "Angular", "Vue"],
+        answer: "Python Script"
+      },
+      {
+        question: "Which is used to connect to a database?",
+        options: ["PHP", "HTML", "JS", "CSS"],
+        answer: "PHP"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function startQuiz() {
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("quizPage").style.display = "block";
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = quiz[current];
+      document.getElementById("question").innerText = q.question;
+      document.getElementById("opt1_label").innerText = q.options[0];
+      document.getElementById("opt2_label").innerText = q.options[1];
+      document.getElementById("opt3_label").innerText = q.options[2];
+      document.getElementById("opt4_label").innerText = q.options[3];
+
+      document.getElementById("opt1").value = q.options[0];
+      document.getElementById("opt2").value = q.options[1];
+      document.getElementById("opt3").value = q.options[2];
+      document.getElementById("opt4").value = q.options[3];
+
+      document.querySelectorAll("input[name='option']").forEach(el => el.checked = false);
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector("input[name='option']:checked");
+      if (selected) {
+        if (selected.value === quiz[current].answer) {
+          score++;
+        }
+        current++;
+        if (current < quiz.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      } else {
+        alert("Please select an option!");
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quizPage").style.display = "none";
+      document.getElementById("resultPage").style.display = "block";
+      document.getElementById("finalScore").innerText = `Your Score: ${score} / ${quiz.length}`;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      score = 0;
+      document.getElementById("resultPage").style.display = "none";
+      document.getElementById("quizPage").style.display = "block";
+      loadQuestion();
+    }
+
+    function goHome() {
+      current = 0;
+      score = 0;
+      document.getElementById("resultPage").style.display = "none";
+      document.getElementById("homePage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
